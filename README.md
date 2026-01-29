@@ -1,6 +1,8 @@
-# 📉 주식 필터링 서비스 부하 테스트 리포트
+#  서버 부하 테스트
 
 > **테스트 목적:** 실제 유저 트래픽 패턴을 시뮬레이션하여 목표 TPS 달성 여부 및 서버 안정성 검증
+
+<br>
 
 ## 1. 🎯 목표 TPS 산정
 
@@ -13,7 +15,7 @@
 | **평균 TPS** | 0.52 | (500명 × 30회) ÷ 28,800초(8시간) |
 | **최종 목표** | **50 TPS** | 평균 TPS × 10(성장치) × 3(피크) × 2(안전계수) |
 
----
+<br>
 
 ## 2. 🛠 테스트 환경 및 시나리오
 
@@ -22,7 +24,7 @@
 * **Framework:** Locust (Python)
 * **Server:** Spring Boot (Localhost)
 
-### 2.2 사용자 행동 시나리오 (User Behavior)
+### 2.2 사용자 행동 시나리오 
 
 실제 앱 사용 패턴을 반영하여 API별 호출 가중치(Weight)를 부여했습니다.
 
@@ -53,7 +55,8 @@ locust -f locustfile.py --headless -u 50 -r 5 -t 3m --host http://localhost:8080
 
 * **Users:** 50명 (동시 접속자) / **Spawn Rate:** 초당 5명 증가 / **Time:** 3분 지속
 
----
+
+<br>
 
 ## 3. 📊 테스트 결과 요약
 
@@ -66,7 +69,8 @@ locust -f locustfile.py --headless -u 50 -r 5 -t 3m --host http://localhost:8080
 | **Avg Latency** | < 200ms | **10 ms** | - | ⚡ **매우 빠름** |
 | **P95 Latency** | < 500ms | **18 ms** | - |  **Pass** |
 
----
+
+<br>
 
 ## 4. 📈 상세 성능 분석
 
@@ -89,7 +93,8 @@ locust -f locustfile.py --headless -u 50 -r 5 -t 3m --host http://localhost:8080
 후반부에 치솟은 부분이 있으며 GC 처리로 인한 지연으로 예상되고 해당 지연에도 40ms라는 빠른 성능을 유지함
 3. **Failure (빨간색 선):** 전 구간 0건으로 안정성 입증.
 
----
+
+<br>
 
 ## 5. 🧪 테스트 한계 및 보완 계획
 
@@ -104,7 +109,7 @@ locust -f locustfile.py --headless -u 50 -r 5 -t 3m --host http://localhost:8080
 
 
 
----
+<br>
 
 ### 📂 Project Structure
 
